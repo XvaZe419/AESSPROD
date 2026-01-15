@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AESSPROD</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Inter',sans-serif;
+}
+
+html{scroll-behavior:smooth;}
+
+body{
+    background:#0a0a0a;
+    color:#fff;
+    overflow-x:hidden;
+}
+
+/* BACKGROUND GLOW */
+body::before{
+    content:'';
+    position:fixed;
+    inset:0;
+    background:radial-gradient(circle at 50% 30%, rgba(255,255,255,0.1), transparent 65%);
+    z-index:-1;
+}
+
+/* GLOBAL */
+section{
+    min-height:100vh;
+    padding:80px 20px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    gap:40px;
+}
+
+.glow-text{
+    text-shadow:0 0 35px rgba(255,255,255,0.7);
+}
+
+.fade{
+    animation:fade 2s infinite alternate;
+}
+@keyframes fade{
+    from{color:#666;}
+    to{color:#fff;}
+}
+
+/* BUTTONS WITH ANIMATION */
+.btn{
+    padding:14px 34px;
+    border-radius:30px;
+    border:1px solid #fff;
+    color:#fff;
+    background:transparent;
+    cursor:pointer;
+    transition:all 0.4s ease;
+    font-size:14px;
+    position:relative;
+    overflow:hidden;
+}
+
+.btn::after{
+    content:"";
+    position:absolute;
+    top:50%;
+    left:50%;
+    width:0;
+    height:0;
+    background:rgba(255,255,255,0.3);
+    border-radius:50%;
+    transform:translate(-50%, -50%);
+    transition:0.6s;
+    z-index:0;
+}
+
+.btn:hover::after{
+    width:300%;
+    height:300%;
+}
+
+.btn span,
+.btn{
+    z-index:2;
+    position:relative;
+}
+
+.btn:hover{
+    background:#fff;
+    color:#000;
+    box-shadow:0 0 25px rgba(255,255,255,0.7);
+    transform:scale(1.05);
+}
+
+.btn:active{
+    transform:scale(0.95);
+}
+
+/* HERO */
+.hero{
+    text-align:center;
+}
+
+.hero .subtitle{
+    font-size:16px;
+    color:#aaa;
+    letter-spacing:4px;
+    margin-bottom:10px;
+}
+
+.hero h1{
+    font-size:110px;
+    font-weight:900;
+    letter-spacing:4px;
+}
+
+.hero .tagline{
+    font-size:20px;
+    color:#bbb;
+    margin-top:10px;
+}
+
+.hero .big{
+    font-size:56px;
+    font-weight:800;
+    margin-top:20px;
+}
+
+/* FLOATING CARDS */
+.cards{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:30px;
+    width:100%;
+    max-width:1200px;
+}
+
+.card{
+    background:rgba(255,255,255,0.04);
+    border:1px solid rgba(255,255,255,0.15);
+    border-radius:22px;
+    padding:28px;
+    backdrop-filter:blur(12px);
+    transition:0.5s;
+}
+.card:hover{
+    transform:translateY(-10px);
+    box-shadow:0 0 50px rgba(255,255,255,0.18);
+}
+
+.card h3{
+    font-size:24px;
+    margin-bottom:10px;
+}
+
+.card p{
+    font-size:15px;
+    color:#bbb;
+    margin-bottom:10px;
+}
+
+.list{
+    display:flex;
+    flex-direction:column;
+    gap:8px;
+}
+.list span::before{
+    content:'• ';
+    color:#00ff9c;
+}
+
+.price{
+    font-size:24px;
+    margin:12px 0;
+}
+
+.green{color:#00ff9c;}
+
+.order{
+    margin-top:15px;
+    width:100%;
+}
+
+/* ABOUT TEXT BIGGER */
+.about-text{
+    max-width:820px;
+    text-align:center;
+    color:#ccc;
+    font-size:18px;
+    line-height:1.7;
+}
+
+/* CTA */
+.cta{
+    background:rgba(255,255,255,0.05);
+    border-radius:28px;
+    padding:45px;
+    max-width:900px;
+    text-align:center;
+    box-shadow:0 0 70px rgba(255,255,255,0.15);
+}
+.cta h2{
+    font-size:34px;
+    margin-bottom:10px;
+}
+.cta p{
+    font-size:16px;
+    color:#ccc;
+}
+
+/* ВЫРОВНЯЛ ПО ЦЕНТРУ + ЗЕЛЕНЫЕ ТОЧКИ */
+.cta .vertical{
+    margin:25px auto;
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+    align-items:center;
+    text-align:center;
+}
+
+.cta .vertical span{
+    font-size:16px;
+    color:#fff;
+}
+
+.cta .vertical span::before{
+    content:"● ";
+    color:#00ff9c;
+    margin-right:6px;
+}
+
+/* BIG TEXT */
+.big-text{
+    font-size:20px;
+    color:#aaa;
+    text-align:center;
+    max-width:900px;
+    line-height:1.6;
+}
+
+/* MOBILE */
+@media(max-width:700px){
+    .hero h1{font-size:64px;}
+    .hero .big{font-size:34px;}
+    .hero .tagline{font-size:16px;}
+    .about-text{font-size:16px;}
+}
+</style>
+</head>
+
+<body>
+
+<section class="hero">
+    <div class="subtitle">AESSPROD</div>
+    <h1 class="glow-text">AESSPROD</h1>
+    <div class="tagline">Создаем цифровые решения для ваших брендов, которые увеличивают продажи</div>
+    <div class="big glow-text">Digital Solutions & Brand Launches</div>
+    <div class="fade">Увеличиваем продажи на 300%</div>
+
+    <div style="display:flex;gap:20px;margin-top:25px;">
+        <a href="#about"><button class="btn">About Me</button></a>
+        <a href="#solutions"><button class="btn">Solutions</button></a>
+    </div>
+</section>
+
+<section id="about">
+    <h2 class="glow-text">About Me</h2>
+
+    <p class="about-text">
+        Привет — меня зовут Матвей. 15 лет, я fullstack разработчик, создаю сайты, телеграм-ботов и мини-приложения для малого бизнеса. 
+        Делаю быстрые запуски больших и малых брендов. Мой фокус — автоматизация процессов: меньше рутины, повышение конверсии, больше продаж.
+    </p>
+
+    <div class="card">
+        <h3>Почему именно мы?</h3>
+        <div class="list">
+            <span>Быстрый запуск вашего бренда</span>
+            <span>Полная автоматизация бизнеса</span>
+            <span>Продающие сайты с конверсией до 20–40%</span>
+            <span>Фиксированная цена без доплат</span>
+            <span>Бесплатная поддержка 24/7 после запуска</span>
+        </div>
+    </div>
+</section>
+
+<section id="solutions">
+    <h2 class="glow-text">Solutions</h2>
+
+    <div class="cards">
+
+        <div class="card">
+            <h3>Web-Site</h3>
+            <p>Создаем современные веб-сайты, которые работают на всех устройствах, привлекают клиентов и увеличивают конверсию.</p>
+            <div class="price">от 8 500Р</div>
+            <small>Срок: 1–3 дня</small>
+            <div class="green">Конверсия до 20–30%</div>
+            <div class="list">
+                <span>Landing pages с высокой конверсией</span>
+                <span>Корпоративные сайты и порталы</span>
+                <span>Интернет магазины под ключ</span>
+                <span>Быстрый запуск брендов</span>
+            </div>
+            <a href="https://t.me/aessgaz"><button class="btn order">Заказать проект</button></a>
+        </div>
+
+        <div class="card">
+            <h3>Telegram Mini Apps</h3>
+            <p>Разрабатываем мини-приложения для Telegram с полной интеграцией и современным дизайном.</p>
+            <div class="price">от 10 500Р</div>
+            <small>Срок: 1–3 дня</small>
+            <div class="green">Конверсия до 20%</div>
+            <div class="list">
+                <span>Интеграция с Telegram Bot API</span>
+                <span>Платежные системы и базы данных</span>
+                <span>Современный UI/UX дизайн</span>
+            </div>
+            <a href="https://t.me/aessgaz"><button class="btn order">Заказать проект</button></a>
+        </div>
+
+        <div class="card">
+            <h3>Дизайн сайта</h3>
+            <p>Профессиональный UI/UX дизайн для веб-сайтов с современным подходом под ваш бренд.</p>
+            <div class="price">от 5 000Р</div>
+            <small>Срок: индивидуально</small>
+            <div class="green">Конверсия до 40%</div>
+            <div class="list">
+                <span>Уникальный дизайн под ваш бренд</span>
+                <span>Адаптивная верстка</span>
+                <span>Современные тренды и лучшие практики</span>
+            </div>
+            <a href="https://t.me/aessgaz"><button class="btn order">Заказать проект</button></a>
+        </div>
+
+        <div class="card">
+            <h3>Все вместе</h3>
+            <p>Веб-сайт + Telegram Mini App</p>
+            <div class="price">от 17 000Р</div>
+            <small>Срок: индивидуально</small>
+            <div class="green">Конверсия до 40%</div>
+            <div class="list">
+                <span>Единая экосистема для бизнеса</span>
+                <span>Интеграция всех каналов продаж</span>
+                <span>Обучение команды работе с системой</span>
+                <span>Приоритетная техподдержка 90 дней</span>
+            </div>
+            <a href="https://t.me/aessgaz"><button class="btn order">Заказать проект</button></a>
+        </div>
+
+    </div>
+
+    <p class="big-text">
+        Не нашли подходящий вариант? Мы создадим индивидуальное решение под ваши задачи и бренд.
+    </p>
+
+    <a href="https://t.me/aessgaz"><button class="btn">Обсудить индивидуальный проект</button></a>
+</section>
+
+<section>
+    <div class="cta">
+        <h2>Начни зарабатывать больше уже завтра</h2>
+        <p>Получите консультацию и узнайте, как увеличить продажи на 300%</p>
+
+        <div class="vertical">
+            <span>Анализ вашего бренда</span>
+            <span>Изучение боли и недостатков</span>
+            <span>Гарантия результата</span>
+        </div>
+
+        <a href="https://t.me/aessgaz"><button class="btn">Получить консультацию</button></a>
+    </div>
+</section>
+
+</body>
+</html>
